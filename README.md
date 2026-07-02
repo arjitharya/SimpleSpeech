@@ -69,20 +69,6 @@ npm run start   # run the production build
 npm run lint     # lint the project
 ```
 
-## Deploying (get a public link via GitHub Pages)
-
-This app is a static export, built to be hosted for free on GitHub Pages.
-
-1. Push this repo to GitHub (if it isn't already).
-2. In the repo, go to **Settings → Secrets and variables → Actions → New repository secret**, and add:
-   - Name: `NEXT_PUBLIC_GROQ_API_KEY`
-   - Value: your Groq key from [console.groq.com/keys](https://console.groq.com/keys)
-3. Go to **Settings → Pages**, and under "Build and deployment", set **Source** to **GitHub Actions**.
-4. Push to `main` (or run the workflow manually from the **Actions** tab). The included [.github/workflows/deploy.yml](.github/workflows/deploy.yml) builds the static site and deploys it.
-5. Once the workflow finishes, your live URL will be `https://<your-username>.github.io/SimpleSpeech/` (also shown under **Settings → Pages** and in the workflow run summary).
-
-Since this is a static site, your Groq key ships inside the public JS bundle (see the security note above) — only use a free-tier key here, never a paid/production one.
-
 ## Project structure
 
 ```
