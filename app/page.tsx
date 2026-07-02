@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import ModeSelector from "@/components/ModeSelector";
 import LanguageSelector from "@/components/LanguageSelector";
 import OutputCard from "@/components/OutputCard";
+import { simplifyText } from "@/lib/groq";
 import { SAMPLE_TEXTS } from "@/lib/samples";
 import {
   Language,
@@ -53,23 +54,11 @@ export default function Home() {
     setResult(null);
 
     try {
-      const res = await fetch("/api/simplify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, mode, language }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(data?.error || "Something went wrong. Please try again.");
-        return;
-      }
-
-      setResult(data as SimplifyResult);
+      const data = await simplifyText(text, mode, language);
+      setResult(data);
     } catch {
       setError(
-        "Couldn't reach the server. Check your connection and try again."
+        "Something went wrong while generating your result. Please try again in a moment."
       );
     } finally {
       setLoading(false);
